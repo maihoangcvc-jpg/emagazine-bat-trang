@@ -1,0 +1,779 @@
+/* Xóa khoảng trắng mặc định của trình duyệt */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #1f1410;
+  overflow-x: hidden;
+}
+
+/* Khung trang bìa vừa khít toàn màn hình */
+.cover {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-image: url("images/cover.jpg.jpg");
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+}
+
+/* Lớp nền nâu tối bán trong suốt bên trái (khoảng 57% màn hình) */
+.cover::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 57%;
+  height: 100%;
+  background: rgba(38, 22, 16, 0.72);
+  z-index: 1;
+}
+
+/* Khối chứa chữ nằm trên lớp nền tối */
+.cover-content {
+  position: relative;
+  z-index: 2;
+  width: 57%;
+  padding: 60px 5vw 60px 6vw;
+  color: #e8e2de;
+}
+
+/* Tiêu đề chính */
+.cover-title {
+  font-family: "Noto Serif", Georgia, serif;
+  font-size: clamp(2.2rem, 4.6vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 1px;
+  color: #ebe6e2;
+  margin-bottom: 28px;
+}
+
+/* Tiêu đề phụ */
+.cover-subtitle {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.3rem, 2.2vw, 2rem);
+  font-weight: 600;
+  line-height: 1.35;
+  color: #ebe6e2;
+  margin-bottom: 28px;
+}
+
+/* Đoạn mô tả ngắn */
+.cover-description {
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: clamp(0.9rem, 1.15vw, 1.05rem);
+  font-weight: 300;
+  line-height: 1.65;
+  color: rgba(235, 230, 226, 0.88);
+  max-width: 560px;
+}
+
+/* Tự chỉnh gọn lại khi xem trên màn hình nhỏ / điện thoại */
+@media (max-width: 768px) {
+  .cover::before {
+    width: 100%;
+    background: rgba(38, 22, 16, 0.78);
+    white-space: normal;
+  }
+
+  .cover-content {
+    width: 100%;
+    padding: 40px 28px;
+  }
+}
+/* ===== TRANG 2 ===== */
+.page-2 {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #33201b;
+  display: flex;
+  align-items: center;
+  padding: 80px 6vw;
+}
+
+.page-2-container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+/* Cột chữ bên trái */
+.page-2-text {
+  flex: 1;
+  max-width: 540px;
+}
+
+.page-2-title {
+  font-family: "Noto Serif", Georgia, serif;
+  font-size: clamp(1.6rem, 2.4vw, 2.3rem);
+  font-weight: 800;
+  line-height: 1.28;
+  color: #ebe6e2;
+  white-space: nowrap;
+}
+
+.page-2-line {
+  width: 100%;
+  height: 3px;
+  background-color: #ebe6e2;
+  margin: 26px 0 30px;
+}
+
+.page-2-desc {
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+  font-weight: 300;
+  line-height: 1.7;
+  color: rgba(235, 230, 226, 0.9);
+  text-align: left;
+}
+
+/* Cột ảnh bên phải */
+.page-2-media {
+  flex: 1.15;
+  text-align: center;
+}
+
+.page-2-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.page-2-media figcaption {
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: rgba(235, 230, 226, 0.85);
+  margin-top: 16px;
+}
+
+/* Tự xếp dọc khi xem trên điện thoại */
+@media (max-width: 860px) {
+  .page-2-container {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .page-2-text {
+    max-width: 100%;
+  }
+}
+/* ===== TRANG 3 ===== */
+.page-3 {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #dccbb7;
+  display: flex;
+  align-items: center;
+  padding: 80px 6vw;
+}
+
+.page-3-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-3-title {
+  font-family: "Noto Serif", Georgia, serif;
+  font-size: clamp(1.8rem, 3vw, 2.7rem);
+  font-weight: 800;
+  line-height: 1.3;
+  color: #7a3324;
+  margin-bottom: 40px;
+}
+
+/* Hàng 4 ảnh bo góc đều nhau */
+.page-3-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.page-3-gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+}
+
+.page-3-caption {
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-style: italic;
+  font-size: 0.98rem;
+  font-weight: 400;
+  color: #261b17;
+  text-align: center;
+  margin: 22px 0 38px;
+}
+
+.page-3-desc {
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+  font-weight: 400;
+  line-height: 1.72;
+  color: #221916;
+  max-width:111%;
+  text-align: justify;
+}
+
+/* Tự xếp thành 2 cột ảnh khi xem trên điện thoại / máy tính bảng */
+@media (max-width: 860px) {
+  .page-3-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+/* ===== TRANG 4 ===== */
+.page-4 {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #dccbb7;
+  display: flex;
+  align-items: center;
+  padding: 80px 6vw;
+}
+
+.page-4-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-4-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 56px;
+  margin-bottom: 52px;
+}
+
+/* Khối trích dẫn bên trái có vạch nâu dọc */
+.page-4-quote-box {
+  flex: 1;
+  border-left: 4px solid #7a3324;
+  padding: 8px 0 8px 28px;
+}
+
+.page-4-quote {
+  font-family: "Noto Serif", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.35rem, 2.2vw, 1.95rem);
+  font-weight: 700;
+  line-height: 1.48;
+  color: #7a3324;
+  margin-bottom: 28px;
+}
+
+.page-4-author {
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #261b17;
+  text-align: center;
+}
+
+/* Cột ảnh bên phải */
+.page-4-media {
+  flex: 1.2;
+  text-align: center;
+}
+
+.page-4-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.page-4-media figcaption {
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-style: italic;
+  font-size: 0.96rem;
+  font-weight: 400;
+  color: #261b17;
+  margin-top: 18px;
+}
+
+/* Đoạn văn bên dưới căn thẳng 2 mép với khối trên */
+.page-4-desc {
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+  font-weight: 400;
+  line-height: 1.72;
+  color: #221916;
+  max-width: 100%;
+  text-align: justify;
+}
+
+/* Tự xếp dọc khi xem trên điện thoại */
+@media (max-width: 860px) {
+  .page-4-top {
+    flex-direction: column;
+    gap: 36px;
+  }
+}
+/* ===== TRANG 5 ===== */
+.page-5 {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #33201b;
+  display: flex;
+  align-items: center;
+  padding: 80px 6vw;
+}
+
+.page-5-container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.page-5-header {
+  text-align: center;
+  margin-bottom: 54px;
+}
+
+.page-5-title {
+  font-family: "Noto Serif", Georgia, serif;
+  font-size: clamp(1.85rem, 3.2vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.28;
+  color: #ebe6e2;
+}
+
+.page-5-line {
+  width: 360px;
+  max-width: 60%;
+  height: 3px;
+  background-color: #ebe6e2;
+  margin: 20px auto 0;
+}
+
+/* 2 cột nội dung bên dưới */
+.page-5-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 64px;
+}
+
+.page-5-text {
+  flex: 1.1;
+  max-width: 520px;
+}
+
+.page-5-subtitle {
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: clamp(1.6rem, 2.5vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: #ebe6e2;
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+.page-5-desc {
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: clamp(0.95rem, 1.15vw, 1.06rem);
+  font-weight: 300;
+  line-height: 1.7;
+  color: rgba(235, 230, 226, 0.9);
+  margin-bottom: 22px;
+}
+
+.page-5-desc:last-child {
+  margin-bottom: 0;
+}
+
+/* Cột ảnh bên phải */
+.page-5-media {
+  flex: 0.95;
+  text-align: center;
+}
+
+.page-5-media img {
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 1 / 1.02;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto;
+}
+
+.page-5-media figcaption {
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-style: italic;
+  font-size: 0.94rem;
+  font-weight: 300;
+  line-height: 1.5;
+  color: rgba(235, 230, 226, 0.85);
+  margin-top: 20px;
+}
+
+/* Tự xếp dọc khi xem trên điện thoại */
+@media (max-width: 860px) {
+  .page-5-content {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .page-5-text {
+    max-width: 100%;
+  }
+}
+/* ===== TRANG 6 ===== */
+.page-6 {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #33201b;
+  display: flex;
+  align-items: center;
+  padding: 80px 6vw;
+}
+
+.page-6-container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.page-6-title {
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.28;
+  color: #ebe6e2;
+  text-align: center;
+  margin-bottom: 54px;
+}
+
+/* 2 cột bên dưới */
+.page-6-content {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 56px;
+}
+
+/* Cột trái: 2 ảnh dọc song song */
+.page-6-media {
+  flex: 1;
+  text-align: center;
+}
+
+.page-6-images {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.page-6-images img {
+  width: 100%;
+  aspect-ratio: 3 / 5;
+  object-fit: cover;
+  display: block;
+}
+
+.page-6-media figcaption {
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-style: italic;
+  font-size: 0.94rem;
+  font-weight: 300;
+  line-height: 1.5;
+  color: rgba(235, 230, 226, 0.88);
+  margin-top: 22px;
+}
+
+/* Cột phải: đoạn văn + trích dẫn */
+.page-6-text {
+  flex: 1.15;
+  padding-top: 60px;
+}
+
+.page-6-desc {
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: clamp(0.98rem, 1.2vw, 1.12rem);
+  font-weight: 300;
+  line-height: 1.68;
+  color: rgba(235, 230, 226, 0.92);
+  margin-bottom: 30px;
+}
+
+.page-6-quote {
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-style: italic;
+  font-size: clamp(0.98rem, 1.2vw, 1.12rem);
+  font-weight: 300;
+  line-height: 1.68;
+  color: rgba(235, 230, 226, 0.92);
+  margin-bottom: 14px;
+}
+
+.page-6-author {
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+  font-weight: 400;
+  color: rgba(235, 230, 226, 0.92);
+}
+
+/* Tự xếp dọc khi xem trên điện thoại */
+@media (max-width: 860px) {
+  .page-6-content {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .page-6-images {
+    gap: 12px;
+  }
+}
+/* ===== TRANG 7 ===== */
+.page-7 {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #dccbb7;
+  display: flex;
+  align-items: center;
+  padding: 72px 6vw 60px;
+}
+
+.page-7-container {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.page-7-title {
+  font-family: "Noto Serif", Georgia, serif;
+  font-size: clamp(1.9rem, 3.2vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.28;
+  color: #7a3324;
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+/* Bố cục 3 cột: chữ - ảnh - chữ */
+.page-7-content {
+  display: grid;
+  grid-template-columns: 1fr 2.2fr 1fr;
+  gap: 44px;
+  align-items: start;
+}
+
+.page-7-side {
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+  font-weight: 400;
+  line-height: 1.6;
+  color: #221916;
+}
+
+.page-7-media {
+  text-align: center;
+}
+
+.page-7-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.page-7-media figcaption {
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-style: italic;
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: #261b17;
+  margin-top: 16px;
+}
+
+/* Dòng tên người thực hiện góc trái dưới */
+.page-7-credits {
+  margin-top: 56px;
+}
+
+.page-7-line {
+  width: 240px;
+  height: 1px;
+  background-color: #3a2b25;
+  margin-bottom: 14px;
+}
+
+.page-7-authors {
+  display: flex;
+  gap: 8px;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #261b17;
+}
+
+/* Tự xếp dọc khi xem trên điện thoại */
+@media (max-width: 900px) {
+  .page-7-content {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+/* ===== HIỆU ỨNG CHUYỂN CẢNH E-MAGAZINE ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hiệu ứng hiện dần khi cuộn tới */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hiệu ứng phóng nhẹ khi di chuột vào ảnh */
+.page-2-media img,
+.page-3-gallery img,
+.page-4-media img,
+.page-5-media img,
+.page-6-images img,
+.page-7-media img {
+  transition: transform 0.55s ease;
+}
+
+.page-2-media img:hover,
+.page-3-gallery img:hover,
+.page-4-media img:hover,
+.page-5-media img:hover,
+.page-6-images img:hover,
+.page-7-media img:hover {
+  transform: scale(1.03);
+}
+
+/* Thanh tiến độ đọc trên mép trên cùng */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 4px;
+  background: linear-gradient(90deg, #b86f52, #ebe6e2);
+  z-index: 999;
+  transition: width 0.1s linear;
+}
+
+/* 7 chấm tròn chuyển trang bên mép phải */
+.page-dots {
+  position: fixed;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 998;
+}
+
+.page-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid #ebe6e2;
+  background: rgba(51, 32, 27, 0.45);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.page-dot:hover,
+.page-dot.active {
+  background-color: #b86f52;
+  border-color: #ebe6e2;
+  transform: scale(1.35);
+}
+
+/* Ẩn chấm trên màn hình điện thoại cho gọn */
+@media (max-width: 768px) {
+  .page-dots {
+    display: none;
+  }
+}
+/* ===== NÂNG CẤP HIỆU ỨNG CUỘN & NÚT LÊN ĐẦU TRANG ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(42px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-45px);
+  transition: opacity 0.95s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(45px);
+  transition: opacity 0.95s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.active,
+.reveal-left.active,
+.reveal-right.active {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* Nút tròn quay về đầu trang */
+.back-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 26px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid #ebe6e2;
+  background-color: #7a3324;
+  color: #ebe6e2;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease, background-color 0.3s ease;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background-color: #b86f52;
+  transform: translateY(-3px);
+}
